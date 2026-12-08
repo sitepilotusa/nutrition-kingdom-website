@@ -1,12 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
 import LazyGoogleMap from "@/components/LazyGoogleMap";
+import { BUSINESS, ORDER_URL } from "@/lib/menu";
 
 export const metadata = {
   title: "Smoothies & Protein Shakes in Lakewood, CO",
   description:
-    "Searching for a protein shake near me in Lakewood, CO? Nutrition Kingdom crafts smoothies, mega teas, waffles, and healthy fuel to keep your day moving.",
+    "Searching for a protein shake near me in Lakewood, CO? Nutrition Kingdom makes protein shakes, loaded teas, açaí bowls and protein waffles. Order online.",
 };
+
+const faqs = [
+  {
+    q: "What is a Mega Tea?",
+    a: "Mega Teas are our loaded teas, sometimes called energy teas. Pick from ten flavors for $10.50 and add boosters like Xtra Energy & Focus, BCAAs or a CR7 Hydration Shot.",
+  },
+  {
+    q: "Do you have açaí bowls?",
+    a: "Yes. The OG, Chunky Monkey and The Aztec are $16 each, with 24g of protein and 300 to 400 calories per bowl.",
+  },
+  {
+    q: "Where are you in Lakewood?",
+    a: "1535 S Kipling Pkwy Unit G, Lakewood, CO 80232, in Lakewood Square Shopping Center.",
+  },
+  {
+    q: "What are your hours?",
+    a: "Monday through Friday 8:00 AM to 4:00 PM, and Saturday and Sunday 9:00 AM to 2:00 PM.",
+  },
+  {
+    q: "Can I order ahead?",
+    a: "Yes. Tap Order Now to order online, or call us at (303) 862-9470.",
+  },
+];
 
 export default function Home() {
   return (
@@ -41,9 +65,9 @@ export default function Home() {
             </div>
 
             <div className="space-y-4 text-center md:text-left">
-              <p className="text-xl text-gray-700 leading-relaxed font-semibold">
-                Lakewood&apos;s Home for Protein Shakes, Energy Teas, Waffles & Açaí Bowls
-              </p>
+              <h1 className="text-xl md:text-2xl text-gray-700 leading-relaxed font-semibold">
+                Smoothies, Protein Shakes, Loaded Teas &amp; Açaí Bowls in Lakewood, CO
+              </h1>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -55,7 +79,7 @@ export default function Home() {
                 Explore Our Menu
               </Link>
               <a
-                href="https://zingmyorder.com/restaurants/nutrition-kingdom-1535-s-kipling-pkwy-unit-g-lakewood-co-80232-usa"
+                href={ORDER_URL}
                 data-attr="hero-order-cta"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -80,6 +104,53 @@ export default function Home() {
         </div>
       </section>
 
+      {/* What We Serve */}
+      <section className="py-16 bg-white" id="what-we-serve">
+        <div className="container-max mx-auto px-6">
+          <div className="max-w-3xl mx-auto text-center mb-12 space-y-4">
+            <h2 className="font-lemon gradient-brand text-3xl md:text-4xl font-bold">
+              What We Serve
+            </h2>
+            <p className="text-lg text-gray-700 leading-relaxed">
+              Nutrition Kingdom is Lakewood&apos;s home for protein shakes, energy teas, waffles and
+              açaí bowls. You&apos;ll find us in Lakewood Square Shopping Center on S Kipling Pkwy,
+              making protein shakes and smoothies, Mega Teas (our loaded teas), açaí bowls, protein
+              waffles and protein balls, with boosters you can add to any shake or tea.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            <Link href="/protein-shakes" className="menu-card-large block" data-attr="home-card-shakes">
+              <h3 className="font-bold text-xl text-gray-800 mb-2">Protein Shakes</h3>
+              <p className="text-gray-700">
+                Ten favorite flavors, from Green Monster to Peanut Butter Brownie Battered
+                Cheesecake, in Kids, Regular, Large and Giant sizes starting at $8.50.
+              </p>
+            </Link>
+            <Link href="/loaded-teas" className="menu-card-large block" data-attr="home-card-teas">
+              <h3 className="font-bold text-xl text-gray-800 mb-2">Mega Teas (Loaded Teas)</h3>
+              <p className="text-gray-700">
+                Our loaded teas, also called energy teas. Ten flavors like Captain America, Colorado
+                Sunrise and Cucumber Watermelon for $10.50, with boosters like Xtra Energy &amp; Focus.
+              </p>
+            </Link>
+            <Link href="/acai-bowls" className="menu-card-large block" data-attr="home-card-acai">
+              <h3 className="font-bold text-xl text-gray-800 mb-2">Açaí Bowls</h3>
+              <p className="text-gray-700">
+                The OG, Chunky Monkey and The Aztec, each with 24g of protein and 300 to 400
+                calories, for $16.
+              </p>
+            </Link>
+            <Link href="/protein-waffles" className="menu-card-large block" data-attr="home-card-waffles">
+              <h3 className="font-bold text-xl text-gray-800 mb-2">Protein Waffles</h3>
+              <p className="text-gray-700">
+                Four flavors with 35g protein and all toppings included. A two-waffle order is $19,
+                and protein balls are $4 for 3.
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Come See Us Section */}
       <section className="py-16 bg-white">
         <div className="container-max mx-auto px-6 text-center">
@@ -98,7 +169,41 @@ export default function Home() {
               <p className="text-lg text-gray-700 font-semibold">
                 1535 S Kipling Pkwy Unit G, Lakewood, CO 80232
               </p>
+              <p className="text-gray-700 mt-2">
+                In {BUSINESS.center}. Open Monday through Friday 8 AM to 4 PM, and Saturday and
+                Sunday 9 AM to 2 PM. Call{" "}
+                <a href={BUSINESS.phoneHref} className="text-green-600 font-semibold hover:text-green-700">
+                  {BUSINESS.phoneDisplay}
+                </a>{" "}
+                or{" "}
+                <a
+                  href={ORDER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-green-600 font-semibold hover:text-green-700"
+                >
+                  order online
+                </a>
+                .
+              </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-16 bg-white">
+        <div className="container-max mx-auto px-6 max-w-3xl">
+          <h2 className="font-lemon gradient-brand text-3xl md:text-4xl font-bold mb-8 text-center">
+            Questions
+          </h2>
+          <div className="space-y-4">
+            {faqs.map((f) => (
+              <div key={f.q} className="contact-card">
+                <h3 className="font-bold text-lg text-gray-800 mb-2">{f.q}</h3>
+                <p className="text-gray-700 leading-relaxed">{f.a}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

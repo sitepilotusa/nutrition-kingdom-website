@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import Script from "next/script";
-import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -103,13 +102,19 @@ export const viewport: Viewport = {
   themeColor: "#16a34a",
 };
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nutritionkingdom.club";
+
 const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "Restaurant",
   name: "Nutrition Kingdom",
+  description:
+    "Protein shakes, Mega Teas (loaded teas), açaí bowls and protein waffles in Lakewood, Colorado.",
   telephone: "+1-303-862-9470",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://nutritionkingdom.club",
-  image: `${process.env.NEXT_PUBLIC_SITE_URL || "https://nutritionkingdom.club"}/images/social-share-image.jpg`,
+  url: siteUrl,
+  image: `${siteUrl}/images/social-share-image.jpg`,
+  hasMenu: `${siteUrl}/menu`,
+  servesCuisine: ["Protein shakes", "Smoothies", "Loaded teas", "Açaí bowls", "Protein waffles"],
   address: {
     "@type": "PostalAddress",
     streetAddress: "1535 S Kipling Pkwy Unit G",
@@ -319,9 +324,10 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.cognitoforms.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <Script id="ld-json" type="application/ld+json">
-          {JSON.stringify(localBusinessSchema)}
-        </Script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        />
       </head>
       <body>
         <Script
@@ -329,16 +335,14 @@ export default function RootLayout({
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: buildSitePilotPageviewScript() }}
         />
-        <Suspense fallback={null}>
-          <PostHogProvider>
-            <a href="#main-content" className="skip-link">Skip to main content</a>
-            <Header />
-            {children}
-            <Footer />
-            <HoursBadge />
-            <Analytics />
-          </PostHogProvider>
-        </Suspense>
+        <PostHogProvider>
+          <a href="#main-content" className="skip-link">Skip to main content</a>
+          <Header />
+          {children}
+          <Footer />
+          <HoursBadge />
+          <Analytics />
+        </PostHogProvider>
         {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-V6S6N9ZR6R"

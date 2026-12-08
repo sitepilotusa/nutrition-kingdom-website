@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { productPages } from "@/lib/menu";
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -20,6 +23,25 @@ export default function Footer() {
               </a>
             </p>
           </div>
+
+          {/* Menu Links */}
+          <nav aria-label="Menu" className="flex-1">
+            <h4 className="font-semibold text-gray-800 text-lg mb-3">Our Menu</h4>
+            <ul className="text-gray-600 space-y-1">
+              {productPages.map((p) => (
+                <li key={p.href}>
+                  <Link href={p.href} className="hover:text-green-600 transition-colors duration-200">
+                    {p.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/menu" className="hover:text-green-600 transition-colors duration-200">
+                  Full Menu
+                </Link>
+              </li>
+            </ul>
+          </nav>
 
           {/* Right Side */}
           <div className="flex-1 md:text-right">

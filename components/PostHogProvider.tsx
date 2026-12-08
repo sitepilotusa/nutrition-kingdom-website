@@ -1,13 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import posthog from "posthog-js";
 import { PostHogProvider as PHProvider } from "posthog-js/react";
 import { usePathname, useSearchParams } from "next/navigation";
 
-export function PostHogProvider({ children }: { children: React.ReactNode }) {
+// Reads the URL search params. It sits in its own Suspense boundary so that only
+// this tracker renders on the client; the page content stays server-rendered.
+function PostHogPageview() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+
+  useEffect(() => {
+    // Track pageviews on route changes for Next.js App Router
+    if (pathname) {
+      let url = window.origin + pathname;
+      if (searchParams && searchParams.toString()) {
+        url = url + `?${searchParams.toString()}`;
+      }
+      posthog.capture("$pageview", {
+        $current_url: url,
+      });
+    }
+  }, [pathname, searchParams]);
+
+  return null;
+}
+
+export function PostHogProvider({ children }: { children: React.ReactNode }) {
   const [posthogLoaded, setPosthogLoaded] = useState(false);
 
   useEffect(() => {
@@ -28,20 +48,14 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  useEffect(() => {
-    // Track pageviews on route changes for Next.js App Router
-    // Only track if PostHog is initialized and pathname exists
-    if (pathname && posthogLoaded) {
-      let url = window.origin + pathname;
-      if (searchParams && searchParams.toString()) {
-        url = url + `?${searchParams.toString()}`;
-      }
-      posthog.capture("$pageview", {
-        $current_url: url,
-      });
-    }
-  }, [pathname, searchParams, posthogLoaded]);
-
-  return <PHProvider client={posthog}>{children}</PHProvider>;
+  return (
+    <PHProvider client={posthog}>
+      {children}
+      {posthogLoaded && (
+        <Suspense fallback={null}>
+          <PostHogPageview />
+        </Suspense>
+      )}
+    </PHProvider>
+  );
 }
-

@@ -1,53 +1,29 @@
 import Image from "next/image";
+import Link from "next/link";
+import {
+  shakes,
+  shakePrices,
+  teas,
+  teaPrice,
+  acaiBowls,
+  acaiFacts,
+  acaiPrice,
+  waffleFlavors,
+  waffleFacts,
+  wafflePrice,
+  shakeBoosters,
+  teaBoosters,
+} from "@/lib/menu";
 
-const shakes = [
-  "Triple Berry",
-  "PB & Greens",
-  "Green Monster",
-  "Strawberry Cheesecake",
-  "Peanut Butter Brownie Battered Cheesecake",
-  "Oreo Salted Caramel",
-  "Mango Dragon Fruit",
-  "Captain Crunch",
-  "Orange Mango Passion",
-  "Mint Mocha"
-];
-
-const teas = [
-  "Captain America", "Dragonfruit", "Strawberry Açaí", "Colorado Sunrise", 
-  "Cucumber Lime", "Mexican Lollipop", "Arnold Palmer", "Peach Passion", 
-  "Black Pearl", "Cucumber Watermelon"
-];
-
-const acaiBowls = [
-  { name: "The OG", calories: "310", description: "Triple Berry Madness" },
-  { name: "Chunky Monkey", calories: "395", description: "Chocolate PB Banana" },
-  { name: "The Aztec", calories: "325", description: "Mango Dragonfruit" }
-];
-
-const waffleFlavors = [
-  "Banana Caramel", "Blueberry Vanilla", "Red Velvet Strawberry", "PB Chocolate Crunch"
-];
-
-const shakeBoosters = [
-  { name: "Fat Burner", price: "$6" },
-  { name: "Collagen", price: "$4" },
-  { name: "Probiotics", price: "$3" },
-  { name: "Active Fiber", price: "$3" },
-  { name: "Nitric Oxide", price: "$6" },
-  { name: "Immunity", price: "$3.50" }
-];
-
-const teaBoosters = [
-  { name: "Immunity", price: "$3.50" },
-  { name: "BCAAs", price: "$3.50" },
-  { name: "Nitric Oxide", price: "$6" },
-  { name: "Protein", price: "$4" },
-  { name: "Collagen", price: "$4" },
-  { name: "Xtra Energy & Focus", price: "$2.50" },
-  { name: "Fat Release", price: "$3" },
-  { name: "CR7 Hydration Shot", price: "$3.50" }
-];
+function MoreLink({ href, label }: { href: string; label: string }) {
+  return (
+    <p className="text-center mt-6">
+      <Link href={href} className="text-green-700 font-semibold underline underline-offset-4 hover:text-green-800">
+        {label}
+      </Link>
+    </p>
+  );
+}
 
 export default function MenuPage() {
   return (
@@ -75,13 +51,13 @@ export default function MenuPage() {
               Top 10 Protein Shakes
             </h2>
             <div className="pricing-badge">
-              <span className="text-lg font-semibold">$8.50 Kids • $10.50 Regular • $12.50 Large • $14.50 Giant</span>
+              <span className="text-lg font-semibold">{shakePrices}</span>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {shakes.map((shake, index) => (
+            {shakes.map(({ name: shake, popular }, index) => (
               <div key={index} className="menu-card relative">
-                {(shake === "Green Monster" || shake === "Peanut Butter Brownie Battered Cheesecake") && (
+                {popular && (
                   <div className="popular-badge">
                     <span className="text-xs font-bold">⭐ POPULAR</span>
                   </div>
@@ -91,6 +67,7 @@ export default function MenuPage() {
             ))}
           </div>
           
+          <MoreLink href="/protein-shakes" label="More about our protein shakes" />
           <div className="text-center mt-8">
             <a
               href="#shake-boosters"
@@ -109,14 +86,15 @@ export default function MenuPage() {
             <h2 className="font-lemon gradient-brand text-3xl md:text-4xl font-bold mb-4">
               Top 10 Mega Teas
             </h2>
+            <p className="text-gray-600 mb-4">Our loaded teas, also called energy teas</p>
             <div className="pricing-badge">
-              <span className="text-lg font-semibold">$10.50 Regular</span>
+              <span className="text-lg font-semibold">{teaPrice}</span>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {teas.map((tea, index) => (
+            {teas.map(({ name: tea, popular }, index) => (
               <div key={index} className="menu-card relative">
-                {(tea === "Captain America" || tea === "Colorado Sunrise" || tea === "Cucumber Watermelon") && (
+                {popular && (
                   <div className="popular-badge">
                     <span className="text-xs font-bold">⭐ POPULAR</span>
                   </div>
@@ -126,6 +104,7 @@ export default function MenuPage() {
             ))}
           </div>
           
+          <MoreLink href="/loaded-teas" label="More about our loaded teas" />
           <div className="text-center mt-8">
             <a
               href="#tea-boosters"
@@ -168,15 +147,15 @@ export default function MenuPage() {
             <h2 className="font-lemon gradient-brand text-3xl md:text-4xl font-bold mb-4">
               Açaí Bowls
             </h2>
-            <p className="text-gray-600 mb-2">24g protein • 300-400 calories • 21 vitamins & minerals</p>
+            <p className="text-gray-600 mb-2">{acaiFacts}</p>
             <div className="pricing-badge">
-              <span className="text-lg font-semibold">$16 Each</span>
+              <span className="text-lg font-semibold">{acaiPrice}</span>
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {acaiBowls.map((bowl, index) => (
               <div key={index} className="menu-card-large relative">
-                {bowl.name === "The OG" && (
+                {bowl.popular && (
                   <div className="popular-badge">
                     <span className="text-xs font-bold">⭐ POPULAR</span>
                   </div>
@@ -190,6 +169,7 @@ export default function MenuPage() {
             ))}
           </div>
           
+          <MoreLink href="/acai-bowls" label="More about our açaí bowls" />
           <div className="text-center mt-8">
             <a
               href="#combo-deal"
@@ -208,15 +188,15 @@ export default function MenuPage() {
             <h2 className="font-lemon gradient-brand text-3xl md:text-4xl font-bold mb-4">
               Protein Waffles
             </h2>
-            <p className="text-gray-600 mb-4">35g protein • All toppings included</p>
+            <p className="text-gray-600 mb-4">{waffleFacts}</p>
             <div className="pricing-badge">
-              <span className="text-lg font-semibold">2 Waffle Order - $19</span>
+              <span className="text-lg font-semibold">{wafflePrice}</span>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {waffleFlavors.map((flavor, index) => (
+            {waffleFlavors.map(({ name: flavor, popular }, index) => (
               <div key={index} className="menu-card relative">
-                {flavor === "Blueberry Vanilla" && (
+                {popular && (
                   <div className="popular-badge">
                     <span className="text-xs font-bold">⭐ POPULAR</span>
                   </div>
@@ -225,6 +205,7 @@ export default function MenuPage() {
               </div>
             ))}
           </div>
+          <MoreLink href="/protein-waffles" label="More about our protein waffles" />
         </section>
 
         <div className="menu-divider"></div>
