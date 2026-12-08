@@ -6,8 +6,8 @@ export const ORDER_URL =
 
 export const BUSINESS = {
   name: "Nutrition Kingdom",
-  phoneDisplay: "(303) 862-9470",
-  phoneHref: "tel:+13038629470",
+  phoneDisplay: "(983) 226-7010",
+  phoneHref: "tel:+19832267010",
   street: "1535 S Kipling Pkwy Unit G",
   cityLine: "Lakewood, CO 80232",
   center: "Lakewood Square Shopping Center",

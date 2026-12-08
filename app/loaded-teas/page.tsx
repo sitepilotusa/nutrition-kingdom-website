@@ -39,7 +39,7 @@ export default function LoadedTeasPage() {
         },
         {
           q: "Can I order a Mega Tea ahead?",
-          a: "Yes. Tap Order Now to order online, or call us at (303) 862-9470.",
+          a: "Yes. Tap Order Now to order online, or call us at (983) 226-7010.",
         },
       ]}
     />

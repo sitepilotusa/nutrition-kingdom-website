@@ -54,8 +54,8 @@ export default function ContactPage() {
               
               <div className="pt-4 border-t border-green-100 mt-4">
                 <p className="text-lg font-semibold text-green-600">
-                  <a href="tel:+13038629470" className="hover:text-green-700 transition-colors duration-200">
-                    (303) 862-9470
+                  <a href="tel:+19832267010" className="hover:text-green-700 transition-colors duration-200">
+                    (983) 226-7010
                   </a>
                 </p>
               </div>

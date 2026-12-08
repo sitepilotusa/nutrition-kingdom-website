@@ -110,7 +110,7 @@ const localBusinessSchema = {
   name: "Nutrition Kingdom",
   description:
     "Protein shakes, Mega Teas (loaded teas), açaí bowls and protein waffles in Lakewood, Colorado.",
-  telephone: "+1-303-862-9470",
+  telephone: "+1-983-226-7010",
   url: siteUrl,
   image: `${siteUrl}/images/social-share-image.jpg`,
   hasMenu: `${siteUrl}/menu`,

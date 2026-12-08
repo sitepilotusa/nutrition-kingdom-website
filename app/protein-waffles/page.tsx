@@ -52,7 +52,7 @@ export default function ProteinWafflesPage() {
         },
         {
           q: "Can I order waffles ahead?",
-          a: "Yes. Tap Order Now to order online, or call us at (303) 862-9470.",
+          a: "Yes. Tap Order Now to order online, or call us at (983) 226-7010.",
         },
       ]}
     />

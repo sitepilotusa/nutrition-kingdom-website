@@ -3,7 +3,7 @@
 - Business name: Nutrition Kingdom
 - What they do (one sentence): Smoothie, protein shake, mega tea, and waffle shop in Lakewood, Colorado.
 - Address: VERIFY (not published in structured data; confirm with Isaac before adding anywhere)
-- Phone: (303) 862-9470
+- Phone: (983) 226-7010
 - Hours: not verified; do not add or change hours.
 - Primary service area and nearby cities: Lakewood, west Denver metro
 - Services offered (exact list): smoothies; protein shakes; mega teas; waffles (see /menu)

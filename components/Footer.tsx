@@ -18,8 +18,8 @@ export default function Footer() {
               Lakewood, CO 80232
             </p>
             <p className="text-gray-600">
-              <a href="tel:+13038629470" className="hover:text-green-600 transition-colors duration-200">
-                (303) 862-9470
+              <a href="tel:+19832267010" className="hover:text-green-600 transition-colors duration-200">
+                (983) 226-7010
               </a>
             </p>
           </div>
