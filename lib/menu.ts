@@ -92,3 +92,59 @@ export const productPages = [
   { href: "/acai-bowls", label: "Açaí Bowls" },
   { href: "/protein-waffles", label: "Protein Waffles" },
 ];
+
+// Winter and Holiday seasonal menu, from the menu the shop sent on Dec 8, 2026.
+export const holidayShakeSizes = "$10.50 Reg • $12.50 Large • $14.50 Giant • $17 King Size";
+export const holidayShakeNote = "Full meal replacements • 24-50g protein";
+export const holidayShakes: MenuItem[] = [
+  { name: "Candy Cane" },
+  { name: "Eggnog" },
+  { name: "Chocolate Caramel Cheesecake" },
+  { name: "Gingerbread Cookie Ice Cream" },
+  { name: "Peanut Brittle" },
+  { name: "Pecan Pie" },
+  { name: "Peppermint Mocha" },
+  { name: "Pumpkin Pie" },
+  { name: "Pumpkin Cheesecake" },
+  { name: "White Chocolate Peppermint" },
+];
+
+export const holidayProteinBalls: MenuItem[] = [
+  { name: "Peanut Butter Banana Caramel" },
+  { name: "Peanut Butter Brownie Batter" },
+];
+export const holidayProteinBallsNote = "$4.50 per 3 • 12g protein • 114 calories • gluten-free";
+
+export const immunityTeas = [
+  { name: "Elderberry Honey Ginger Tea", price: "$14" },
+  { name: "Cranberry Rosemary Tea", price: "$14" },
+];
+export const immunityTeasNote = "Cold or hot";
+
+export const holidayTeasNote = "$14 • 70 calories • 15g protein • No sugar added";
+export const holidayTeas: MenuItem[] = [
+  { name: "Harvest Punch", description: "Pomegranate, orange & cranberry" },
+  { name: "The Elf", description: "Lemon, pineapple & green apple" },
+  { name: "Santa Claus", description: "Strawberry, raspberry & green apple" },
+  { name: "The Grinch", description: "Lemon lime, green apple & watermelon" },
+  { name: "Loaded Cherry Cola", description: "Cherry cola" },
+  { name: "Kryptonite Berry", description: "Berry blast" },
+];
+
+export const holidayBoosters = [
+  { name: "Immunity", price: "$3.50" },
+  { name: "BCAAs", price: "$3.50" },
+  { name: "Nitric Oxide", price: "$6" },
+  { name: "Protein", price: "$3.50" },
+  { name: "Collagen", price: "$4" },
+  { name: "Xtra Energy & Focus", price: "$2.50" },
+  { name: "Fat Release", price: "$3" },
+  { name: "CR7 Hydration Shot", price: "$3.50" },
+  { name: "Fat Burner", price: "$6" },
+];
+
+export const holidayWaffle = {
+  name: "Chocolate Gingerbread Cookie Protein Waffles",
+  note: "40g protein • $19",
+  description: "Pecans, bananas, blueberries, chocolate drizzle & peanut butter",
+};

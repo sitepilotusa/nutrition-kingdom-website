@@ -13,6 +13,17 @@ import {
   wafflePrice,
   shakeBoosters,
   teaBoosters,
+  holidayShakes,
+  holidayShakeSizes,
+  holidayShakeNote,
+  holidayProteinBalls,
+  holidayProteinBallsNote,
+  immunityTeas,
+  immunityTeasNote,
+  holidayTeas,
+  holidayTeasNote,
+  holidayBoosters,
+  holidayWaffle,
 } from "@/lib/menu";
 
 function MoreLink({ href, label }: { href: string; label: string }) {
@@ -118,24 +129,116 @@ export default function MenuPage() {
         <div className="menu-divider"></div>
 
         {/* Seasonal Menu */}
-        <section className="mb-16">
+        <section className="mb-16" id="winter-holiday-menu">
           <div className="text-center mb-8">
             <h2 className="font-lemon gradient-brand text-3xl md:text-4xl font-bold mb-4">
-              Summer Seasonal Menu
+              Winter and Holiday Menu
             </h2>
             <p className="text-gray-600">
-              Limited-time shakes, specialty teas, boosters, and protein waffles.
+              Limited-time holiday shakes, immunity teas, holiday specialty teas, protein balls and
+              Chocolate Gingerbread Cookie Protein Waffles.
             </p>
           </div>
-          <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/10">
+          <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/10 mb-12">
             <Image
-              src="/images/summer-seasonal-menu.png"
-              alt="Nutrition Kingdom summer seasonal menu featuring shakes, specialty teas, boosters, and protein waffles"
+              src="/images/winter-holiday-menu.webp"
+              alt="Nutrition Kingdom winter and holiday menu with holiday shakes, protein balls, immunity teas, holiday specialty teas, boosters and chocolate gingerbread cookie protein waffles"
               width={1024}
               height={1536}
               className="h-auto w-full"
               sizes="(min-width: 1024px) 896px, calc(100vw - 3rem)"
             />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div>
+              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-2 text-center">
+                Holiday Shakes
+              </h3>
+              <p className="text-gray-600 text-center mb-2">{holidayShakeNote}</p>
+              <div className="text-center mb-4">
+                <div className="pricing-badge">
+                  <span className="text-base font-semibold">{holidayShakeSizes}</span>
+                </div>
+              </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {holidayShakes.map((item) => (
+                  <li key={item.name} className="menu-card font-semibold text-gray-800">
+                    {item.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-2 text-center">
+                Holiday Specialty Teas
+              </h3>
+              <div className="text-center mb-4">
+                <div className="pricing-badge">
+                  <span className="text-base font-semibold">{holidayTeasNote}</span>
+                </div>
+              </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {holidayTeas.map((item) => (
+                  <li key={item.name} className="menu-card">
+                    <span className="block font-semibold text-gray-800">{item.name}</span>
+                    <span className="block text-gray-600 text-sm">{item.description}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-2 text-center">
+                Immunity Teas
+              </h3>
+              <p className="text-gray-600 text-center mb-4">{immunityTeasNote}</p>
+              <div className="grid grid-cols-1 gap-3">
+                {immunityTeas.map((t) => (
+                  <div key={t.name} className="booster-card">
+                    <span className="font-semibold text-gray-800">{t.name}</span>
+                    <span className="font-bold text-green-600">{t.price}</span>
+                  </div>
+                ))}
+              </div>
+
+              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mt-10 mb-2 text-center">
+                Holiday Protein Balls
+              </h3>
+              <p className="text-gray-600 text-center mb-4">{holidayProteinBallsNote}</p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {holidayProteinBalls.map((item) => (
+                  <li key={item.name} className="menu-card font-semibold text-gray-800">
+                    {item.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-2 text-center">
+                {holidayWaffle.name}
+              </h3>
+              <div className="text-center mb-2">
+                <div className="pricing-badge">
+                  <span className="text-base font-semibold">{holidayWaffle.note}</span>
+                </div>
+              </div>
+              <p className="text-gray-700 text-center mb-10">{holidayWaffle.description}</p>
+
+              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-4 text-center">
+                Holiday Boosters
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {holidayBoosters.map((b) => (
+                  <div key={b.name} className="booster-card">
+                    <span className="font-semibold text-gray-800">{b.name}</span>
+                    <span className="font-bold text-green-600">{b.price}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
