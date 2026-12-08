@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   shakes,
@@ -130,70 +129,60 @@ export default function MenuPage() {
 
         {/* Seasonal Menu */}
         <section className="mb-16" id="winter-holiday-menu">
-          <div className="text-center mb-8">
+          <div className="text-center mb-12">
             <h2 className="font-lemon gradient-brand text-3xl md:text-4xl font-bold mb-4">
-              Winter and Holiday Menu
+              Winter &amp; Holiday Menu
             </h2>
             <p className="text-gray-600">
-              Limited-time holiday shakes, immunity teas, holiday specialty teas, protein balls and
-              Chocolate Gingerbread Cookie Protein Waffles.
+              Limited-time holiday shakes, teas, protein balls and waffles.
             </p>
           </div>
-          <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/10 mb-12">
-            <Image
-              src="/images/winter-holiday-menu.webp"
-              alt="Nutrition Kingdom winter and holiday menu with holiday shakes, protein balls, immunity teas, holiday specialty teas, boosters and chocolate gingerbread cookie protein waffles"
-              width={1024}
-              height={1536}
-              className="h-auto w-full"
-              sizes="(min-width: 1024px) 896px, calc(100vw - 3rem)"
-            />
+
+          {/* Holiday Shakes */}
+          <div className="mb-14">
+            <div className="text-center mb-8">
+              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-4">Holiday Shakes</h3>
+              <p className="text-gray-600 mb-4">{holidayShakeNote}</p>
+              <div className="pricing-badge">
+                <span className="text-lg font-bold">{holidayShakeSizes}</span>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {holidayShakes.map((item) => (
+                <div key={item.name} className="menu-card">
+                  <h4 className="font-semibold text-gray-800 text-lg">{item.name}</h4>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          {/* Holiday Specialty Teas */}
+          <div className="mb-14">
+            <div className="text-center mb-8">
+              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-4">Holiday Specialty Teas</h3>
+              <div className="pricing-badge">
+                <span className="text-lg font-bold">{holidayTeasNote}</span>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {holidayTeas.map((item) => (
+                <div key={item.name} className="menu-card">
+                  <h4 className="font-semibold text-gray-800 text-lg">{item.name}</h4>
+                  <p className="text-gray-600 text-sm mt-1">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-14">
+            {/* Immunity Teas */}
             <div>
-              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-2 text-center">
-                Holiday Shakes
-              </h3>
-              <p className="text-gray-600 text-center mb-2">{holidayShakeNote}</p>
-              <div className="text-center mb-4">
+              <div className="text-center mb-6">
+                <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-4">Immunity Teas</h3>
                 <div className="pricing-badge">
-                  <span className="text-base font-semibold">{holidayShakeSizes}</span>
+                  <span className="text-lg font-bold">{immunityTeasNote}</span>
                 </div>
               </div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {holidayShakes.map((item) => (
-                  <li key={item.name} className="menu-card font-semibold text-gray-800">
-                    {item.name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-2 text-center">
-                Holiday Specialty Teas
-              </h3>
-              <div className="text-center mb-4">
-                <div className="pricing-badge">
-                  <span className="text-base font-semibold">{holidayTeasNote}</span>
-                </div>
-              </div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {holidayTeas.map((item) => (
-                  <li key={item.name} className="menu-card">
-                    <span className="block font-semibold text-gray-800">{item.name}</span>
-                    <span className="block text-gray-600 text-sm">{item.description}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-2 text-center">
-                Immunity Teas
-              </h3>
-              <p className="text-gray-600 text-center mb-4">{immunityTeasNote}</p>
               <div className="grid grid-cols-1 gap-3">
                 {immunityTeas.map((t) => (
                   <div key={t.name} className="booster-card">
@@ -202,34 +191,41 @@ export default function MenuPage() {
                   </div>
                 ))}
               </div>
-
-              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mt-10 mb-2 text-center">
-                Holiday Protein Balls
-              </h3>
-              <p className="text-gray-600 text-center mb-4">{holidayProteinBallsNote}</p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {holidayProteinBalls.map((item) => (
-                  <li key={item.name} className="menu-card font-semibold text-gray-800">
-                    {item.name}
-                  </li>
-                ))}
-              </ul>
             </div>
 
+            {/* Holiday Protein Balls */}
             <div>
-              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-2 text-center">
-                {holidayWaffle.name}
-              </h3>
-              <div className="text-center mb-2">
+              <div className="text-center mb-6">
+                <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-4">Holiday Protein Balls</h3>
                 <div className="pricing-badge">
-                  <span className="text-base font-semibold">{holidayWaffle.note}</span>
+                  <span className="text-lg font-bold">{holidayProteinBallsNote}</span>
                 </div>
               </div>
-              <p className="text-gray-700 text-center mb-10">{holidayWaffle.description}</p>
+              <div className="grid grid-cols-1 gap-3">
+                {holidayProteinBalls.map((item) => (
+                  <div key={item.name} className="menu-card">
+                    <h4 className="font-semibold text-gray-800 text-lg">{item.name}</h4>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
 
-              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-4 text-center">
-                Holiday Boosters
-              </h3>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Holiday Waffles */}
+            <div>
+              <div className="menu-card-large text-center">
+                <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-4">{holidayWaffle.name}</h3>
+                <div className="pricing-badge mb-4">
+                  <span className="text-lg font-bold">{holidayWaffle.note}</span>
+                </div>
+                <p className="text-gray-700">{holidayWaffle.description}</p>
+              </div>
+            </div>
+
+            {/* Holiday Boosters */}
+            <div>
+              <h3 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-4 text-center">Holiday Boosters</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {holidayBoosters.map((b) => (
                   <div key={b.name} className="booster-card">
