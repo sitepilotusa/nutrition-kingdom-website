@@ -17,10 +17,10 @@ const proteinBalls = (
       <div className="menu-card-large max-w-md text-center">
         <h2 className="font-lemon gradient-brand text-2xl md:text-3xl font-bold mb-4">Protein Balls</h2>
         <div className="pricing-badge mb-4">
-          <span className="text-lg font-semibold">$4 for 3 balls</span>
+          <span className="text-lg font-semibold">$4.50 for 3 balls</span>
         </div>
         <p className="text-gray-700">
-          Fresh made daily, with 12g protein, 116 calories, 10.5g carbs and 5g fat.
+          Fresh made daily, with 12g protein, 114 calories, 10.5g carbs and 5g fat.
         </p>
       </div>
     </section>

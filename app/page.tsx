@@ -144,7 +144,7 @@ export default function Home() {
               <h3 className="font-bold text-xl text-gray-800 mb-2">Protein Waffles</h3>
               <p className="text-gray-700">
                 Four flavors with 35g protein and all toppings included. A two-waffle order is $19,
-                and protein balls are $4 for 3.
+                and protein balls are $4.50 for 3.
               </p>
             </Link>
           </div>

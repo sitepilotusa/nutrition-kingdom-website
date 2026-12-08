@@ -79,7 +79,7 @@ export const teaBoosters = [
   { name: "Immunity", price: "$3.50" },
   { name: "BCAAs", price: "$3.50" },
   { name: "Nitric Oxide", price: "$6" },
-  { name: "Protein", price: "$4" },
+  { name: "Protein", price: "$3.50" },
   { name: "Collagen", price: "$4" },
   { name: "Xtra Energy & Focus", price: "$2.50" },
   { name: "Fat Release", price: "$3" },

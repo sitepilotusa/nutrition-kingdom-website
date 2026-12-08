@@ -318,7 +318,7 @@ export default function MenuPage() {
               </h2>
               <div className="text-center mb-6">
                 <div className="pricing-badge">
-                  <span className="text-lg font-semibold">$4 for 3 balls</span>
+                  <span className="text-lg font-semibold">$4.50 for 3 balls</span>
                 </div>
               </div>
               <h3 className="font-bold text-xl text-gray-800 mb-3 text-center">Fresh Made Daily</h3>
@@ -330,7 +330,7 @@ export default function MenuPage() {
                     <div className="text-xs text-gray-600 uppercase tracking-wide">Protein</div>
                   </div>
                   <div className="bg-white rounded-lg py-3 px-2 border border-green-200">
-                    <div className="text-2xl font-bold text-green-600 mb-1">116</div>
+                    <div className="text-2xl font-bold text-green-600 mb-1">114</div>
                     <div className="text-xs text-gray-600 uppercase tracking-wide">Calories</div>
                   </div>
                   <div className="bg-white rounded-lg py-3 px-2 border border-green-200">
